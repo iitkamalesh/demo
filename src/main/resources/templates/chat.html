@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Spring AI Chat</title>
+</head>
+<body>
+<h2>Spring AI Demo</h2>
+<form action="/ask" method="post">
+    <input type="text" name="message" placeholder="Type your question..." style="width:300px"/>
+    <button type="submit">Ask</button>
+</form>
+
+<div>
+    <p><b>You:</b> <span th:text="${message}"></span></p>
+    <p><b>AI:</b> <span th:text="${response}"></span></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Response</title>
+    <style>
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 6px;
+            position: relative;
+        }
+        button.copy-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button.copy-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<form action="/agent" method="post">
+    <input type="text" name="message" placeholder="Type your expression..." style="width:300px"/>
+    <button type="submit">Search</button>
+</form>
+
+<div>
+    <p><b>You:</b> <span th:text="${message}"></span></p>
+
+    <p><b>AI (Explanation):</b> <span th:text="${response.message}"></span></p>
+
+    <div th:if="${response.code}">
+        <p><b>AI (Code):</b></p>
+        <pre>
+        <code id="ai-code" th:text="${response.code}"></code>
+        <button class="copy-btn" onclick="copyCode()">Copy</button>
+    </pre>
+    </div>
+
+
+    <p><b>Agent:</b> <span th:text="${response.agent}"></span></p>
+</div>
+
+<script>
+    function copyCode() {
+        const codeBlock = document.getElementById("ai-code").innerText;
+        navigator.clipboard.writeText(codeBlock).then(() => {
+            alert("Code copied to clipboard!");
+        });
+    }
+</script>
+</body>
+</html>
